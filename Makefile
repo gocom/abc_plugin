@@ -1,4 +1,4 @@
-.PHONY: all clean compile help lint lint-fix shell test test-static test-unit
+.PHONY: all clean compile docker-build help lint lint-fix shell test test-static test-unit
 
 HOST_UID ?= `id -u`
 HOST_GID ?= `id -g`
@@ -33,6 +33,9 @@ test-static: vendor
 test-unit: vendor
 	$(PHP) composer test:unit
 
+docker-build:
+	docker compose build php
+
 help:
 	@echo "Manage project"
 	@echo ""
@@ -46,6 +49,9 @@ help:
 	@echo ""
 	@echo "  $$ make compile"
 	@echo "  Compiles the plugin"
+	@echo ""
+	@echo "  $$ make docker-build"
+	@echo "  Re-builds the Docker image"
 	@echo ""
 	@echo "  $$ make lint"
 	@echo "  Lint code style"
