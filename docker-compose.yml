@@ -4,8 +4,7 @@ services:
     volumes:
       - .:/app
       - ${COMPOSER_HOME:-$HOME/.composer}:/composer
-    networks:
-      - app
+    network_mode: bridge
     environment:
       - XDEBUG_CONFIG
       - XDEBUG_MODE
@@ -14,7 +13,3 @@ services:
       - COMPOSER_ALLOW_SUPERUSER=1
       - COMPOSER_ROOT_VERSION=dev-master
       - COMPOSER_HOME=/composer
-
-networks:
-  app:
-    driver: bridge
