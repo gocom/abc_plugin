@@ -32,6 +32,10 @@ bc. $ make compile
 
 h2. Changelog
 
+h3. Version 0.8.1 - 2026/12/11
+
+* Use the default bridge network.
+
 h3. Version 0.8.0 - 2026/11/28
 
 * Run test suite on PHP 8.6.
